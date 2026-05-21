@@ -1,0 +1,21 @@
+# =============================================================================
+# SymbiYosys — BMC: proves all 28 assertions
+# Usage: sby -f soc_bmc.sby
+# =============================================================================
+
+[options]
+mode bmc
+depth 25
+
+[engines]
+smtbmc z3
+
+[script]
+read -sv soc_top_synth.v
+read -sv soc_formal.sv
+prep -top formal_top
+
+[files]
+soc_top_synth.v
+soc_formal.sv
+program.hex

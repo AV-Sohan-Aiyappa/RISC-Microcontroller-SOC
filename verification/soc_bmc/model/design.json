@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/YosysHQ/yosys/main/misc/jny.schema.json",
+  "generator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+  "version": "0.0.1",
+  "invocation": "write_jny -no-connections ../model/design.json ",
+  "features": ["attributes", "properties"],
+  "modules": [
+      {
+        "name": "formal_top",
+        "cell_sorts": [
+
+        ],
+        "attributes": {
+            "hdlname": "formal_top",
+            "top": "00000000000000000000000000000001",
+            "src": "soc_formal.sv:477.1-498.10"
+        }
+      }
+  ]
+}

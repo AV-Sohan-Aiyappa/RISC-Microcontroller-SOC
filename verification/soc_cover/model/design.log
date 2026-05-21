@@ -1,0 +1,72 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: soc_top_synth.v
+Parsing SystemVerilog input from `soc_top_synth.v' to AST representation.
+Storing AST representation for module `$abstract\soc_top'.
+Storing AST representation for module `$abstract\cpu_core'.
+Storing AST representation for module `$abstract\datapath'.
+Storing AST representation for module `$abstract\alu'.
+Storing AST representation for module `$abstract\control_unit'.
+Storing AST representation for module `$abstract\intr_ctrl'.
+Storing AST representation for module `$abstract\prog_mem'.
+Storing AST representation for module `$abstract\data_mem'.
+Storing AST representation for module `$abstract\uart'.
+Storing AST representation for module `$abstract\gpio'.
+Storing AST representation for module `$abstract\timer'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: soc_formal.sv
+Parsing SystemVerilog input from `soc_formal.sv' to AST representation.
+Storing AST representation for module `$abstract\props_ctrl'.
+Storing AST representation for module `$abstract\props_datapath'.
+Storing AST representation for module `$abstract\props_intr'.
+Storing AST representation for module `$abstract\props_cpu'.
+Storing AST representation for module `$abstract\props_uart'.
+Storing AST representation for module `$abstract\props_gpio'.
+Storing AST representation for module `$abstract\props_reset'.
+Storing AST representation for module `$abstract\formal_top'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\formal_top'.
+Generating RTLIL representation for module `\formal_top'.
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \formal_top
+
+3.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_top'.
+Generating RTLIL representation for module `\soc_top'.
+
+3.2.3. Analyzing design hierarchy..
+Top module:  \formal_top
+Used module:     \soc_top
+
+3.2.4. Executing AST frontend in derive mode using pre-parsed AST for module `\timer'.
+Generating RTLIL representation for module `\timer'.
+
+3.2.5. Executing AST frontend in derive mode using pre-parsed AST for module `\uart'.
+Generating RTLIL representation for module `\uart'.
+
+3.2.6. Executing AST frontend in derive mode using pre-parsed AST for module `\gpio'.
+Generating RTLIL representation for module `\gpio'.
+
+3.2.7. Executing AST frontend in derive mode using pre-parsed AST for module `\data_mem'.
+Generating RTLIL representation for module `\data_mem'.
+
+3.2.8. Executing AST frontend in derive mode using pre-parsed AST for module `\cpu_core'.
+Generating RTLIL representation for module `\cpu_core'.
+
+3.2.9. Executing AST frontend in derive mode using pre-parsed AST for module `\prog_mem'.
+Generating RTLIL representation for module `\prog_mem'.
+ERROR: Module `soc_top' referenced in module `formal_top' in cell `dut' does not have a port named 'fml_tx_busy'.

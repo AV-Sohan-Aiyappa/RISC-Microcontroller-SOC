@@ -1,0 +1,14 @@
+SBY 14:36:41 [soc_cover] Removing directory '/home/sohan/SOC/verification/soc_cover'.
+SBY 14:36:41 [soc_cover] Copy '/home/sohan/SOC/verification/soc_top_synth.v' to '/home/sohan/SOC/verification/soc_cover/src/soc_top_synth.v'.
+SBY 14:36:41 [soc_cover] Copy '/home/sohan/SOC/verification/soc_formal.sv' to '/home/sohan/SOC/verification/soc_cover/src/soc_formal.sv'.
+SBY 14:36:41 [soc_cover] Copy '/home/sohan/SOC/verification/program.hex' to '/home/sohan/SOC/verification/soc_cover/src/program.hex'.
+SBY 14:36:41 [soc_cover] engine_0: smtbmc z3
+SBY 14:36:41 [soc_cover] base: starting process "cd soc_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:36:41 [soc_cover] base: ERROR: Module `soc_top' referenced in module `formal_top' in cell `dut' does not have a port named 'fml_tx_busy'.
+SBY 14:36:41 [soc_cover] base: finished (returncode=1)
+SBY 14:36:41 [soc_cover] base: task failed. ERROR.
+SBY 14:36:41 [soc_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 14:36:41 [soc_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 14:36:41 [soc_cover] summary: engine_0 (smtbmc z3) did not return a status
+SBY 14:36:41 [soc_cover] summary: engine_0 did not produce any traces
+SBY 14:36:41 [soc_cover] DONE (ERROR, rc=16)

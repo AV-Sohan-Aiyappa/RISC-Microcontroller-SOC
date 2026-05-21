@@ -1,0 +1,9 @@
+# running in soc_cover/src/
+read -sv soc_top_synth.v
+read -sv soc_formal.sv
+prep -top formal_top
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

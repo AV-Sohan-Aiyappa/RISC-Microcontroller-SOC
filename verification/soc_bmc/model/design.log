@@ -1,0 +1,1755 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: soc_top_synth.v
+Parsing SystemVerilog input from `soc_top_synth.v' to AST representation.
+Storing AST representation for module `$abstract\soc_top'.
+Storing AST representation for module `$abstract\cpu_core'.
+Storing AST representation for module `$abstract\datapath'.
+Storing AST representation for module `$abstract\alu'.
+Storing AST representation for module `$abstract\control_unit'.
+Storing AST representation for module `$abstract\intr_ctrl'.
+Storing AST representation for module `$abstract\prog_mem'.
+Storing AST representation for module `$abstract\data_mem'.
+Storing AST representation for module `$abstract\uart'.
+Storing AST representation for module `$abstract\gpio'.
+Storing AST representation for module `$abstract\timer'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: soc_formal.sv
+Parsing SystemVerilog input from `soc_formal.sv' to AST representation.
+Storing AST representation for module `$abstract\props_ctrl'.
+Storing AST representation for module `$abstract\props_datapath'.
+Storing AST representation for module `$abstract\props_intr'.
+Storing AST representation for module `$abstract\props_cpu'.
+Storing AST representation for module `$abstract\props_uart'.
+Storing AST representation for module `$abstract\props_gpio'.
+Storing AST representation for module `$abstract\props_reset'.
+Storing AST representation for module `$abstract\formal_top'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\formal_top'.
+Generating RTLIL representation for module `\formal_top'.
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \formal_top
+
+3.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\soc_top'.
+Generating RTLIL representation for module `\soc_top'.
+
+3.2.3. Analyzing design hierarchy..
+Top module:  \formal_top
+Used module:     \soc_top
+
+3.2.4. Executing AST frontend in derive mode using pre-parsed AST for module `\timer'.
+Generating RTLIL representation for module `\timer'.
+
+3.2.5. Executing AST frontend in derive mode using pre-parsed AST for module `\uart'.
+Generating RTLIL representation for module `\uart'.
+
+3.2.6. Executing AST frontend in derive mode using pre-parsed AST for module `\gpio'.
+Generating RTLIL representation for module `\gpio'.
+
+3.2.7. Executing AST frontend in derive mode using pre-parsed AST for module `\data_mem'.
+Generating RTLIL representation for module `\data_mem'.
+
+3.2.8. Executing AST frontend in derive mode using pre-parsed AST for module `\cpu_core'.
+Generating RTLIL representation for module `\cpu_core'.
+
+3.2.9. Executing AST frontend in derive mode using pre-parsed AST for module `\prog_mem'.
+Generating RTLIL representation for module `\prog_mem'.
+
+3.2.10. Analyzing design hierarchy..
+Top module:  \formal_top
+Used module:     \soc_top
+Used module:         \timer
+Used module:         \uart
+Used module:         \gpio
+Used module:         \data_mem
+Used module:         \cpu_core
+Used module:         \prog_mem
+
+3.2.11. Executing AST frontend in derive mode using pre-parsed AST for module `\intr_ctrl'.
+Generating RTLIL representation for module `\intr_ctrl'.
+
+3.2.12. Executing AST frontend in derive mode using pre-parsed AST for module `\control_unit'.
+Generating RTLIL representation for module `\control_unit'.
+
+3.2.13. Executing AST frontend in derive mode using pre-parsed AST for module `\datapath'.
+Generating RTLIL representation for module `\datapath'.
+
+3.2.14. Analyzing design hierarchy..
+Top module:  \formal_top
+Used module:     \soc_top
+Used module:         \timer
+Used module:         \uart
+Used module:         \gpio
+Used module:         \data_mem
+Used module:         \cpu_core
+Used module:             \intr_ctrl
+Used module:             \control_unit
+Used module:             \datapath
+Used module:         \prog_mem
+
+3.2.15. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
+Generating RTLIL representation for module `\alu'.
+
+3.2.16. Analyzing design hierarchy..
+Top module:  \formal_top
+Used module:     \soc_top
+Used module:         \timer
+Used module:         \uart
+Used module:         \gpio
+Used module:         \data_mem
+Used module:         \cpu_core
+Used module:             \intr_ctrl
+Used module:             \control_unit
+Used module:             \datapath
+Used module:                 \alu
+Used module:         \prog_mem
+
+3.2.17. Analyzing design hierarchy..
+Top module:  \formal_top
+Used module:     \soc_top
+Used module:         \timer
+Used module:         \uart
+Used module:         \gpio
+Used module:         \data_mem
+Used module:         \cpu_core
+Used module:             \intr_ctrl
+Used module:             \control_unit
+Used module:             \datapath
+Used module:                 \alu
+Used module:         \prog_mem
+Removing unused module `$abstract\formal_top'.
+Removing unused module `$abstract\props_reset'.
+Removing unused module `$abstract\props_gpio'.
+Removing unused module `$abstract\props_uart'.
+Removing unused module `$abstract\props_cpu'.
+Removing unused module `$abstract\props_intr'.
+Removing unused module `$abstract\props_datapath'.
+Removing unused module `$abstract\props_ctrl'.
+Removing unused module `$abstract\timer'.
+Removing unused module `$abstract\gpio'.
+Removing unused module `$abstract\uart'.
+Removing unused module `$abstract\data_mem'.
+Removing unused module `$abstract\prog_mem'.
+Removing unused module `$abstract\intr_ctrl'.
+Removing unused module `$abstract\control_unit'.
+Removing unused module `$abstract\alu'.
+Removing unused module `$abstract\datapath'.
+Removing unused module `$abstract\cpu_core'.
+Removing unused module `$abstract\soc_top'.
+Removed 19 unused modules.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `prog_mem.$proc$soc_top_synth.v:931$86'.
+Cleaned up 0 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:1134$58 in module gpio.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:1122$55 in module gpio.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:1078$53 in module uart.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:1074$50 in module uart.
+Marked 3 switch rules as full_case in process $proc$soc_top_synth.v:1040$38 in module uart.
+Marked 2 switch rules as full_case in process $proc$soc_top_synth.v:1014$30 in module uart.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:1005$25 in module uart.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:998$20 in module uart.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:1174$18 in module timer.
+Marked 2 switch rules as full_case in process $proc$soc_top_synth.v:1168$16 in module timer.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:1160$11 in module timer.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:535$188 in module alu.
+Marked 2 switch rules as full_case in process $proc$soc_top_synth.v:504$185 in module datapath.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:482$184 in module datapath.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:475$183 in module datapath.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:468$182 in module datapath.
+Marked 2 switch rules as full_case in process $proc$soc_top_synth.v:446$181 in module datapath.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:423$170 in module datapath.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:417$161 in module datapath.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:405$159 in module datapath.
+Marked 12 switch rules as full_case in process $proc$soc_top_synth.v:693$146 in module control_unit.
+Marked 5 switch rules as full_case in process $proc$soc_top_synth.v:665$141 in module control_unit.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:659$140 in module control_unit.
+Marked 3 switch rules as full_case in process $proc$soc_top_synth.v:894$90 in module intr_ctrl.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:885$87 in module intr_ctrl.
+Removed 1 dead cases from process $proc$soc_top_synth.v:217$79 in module cpu_core.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:217$79 in module cpu_core.
+Marked 4 switch rules as full_case in process $proc$soc_top_synth.v:967$69 in module data_mem.
+Marked 1 switch rules as full_case in process $proc$soc_top_synth.v:962$60 in module data_mem.
+Removed a total of 1 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 45 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~84 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gpio.$proc$soc_top_synth.v:1134$58'.
+     1/1: $1\rdata[7:0]
+Creating decoders for process `\gpio.$proc$soc_top_synth.v:1122$55'.
+     1/2: $0\out_reg[7:0]
+     2/2: $0\dir_reg[7:0]
+Creating decoders for process `\gpio.$proc$soc_top_synth.v:1116$54'.
+Creating decoders for process `\uart.$proc$soc_top_synth.v:1078$53'.
+     1/1: $1\rdata[7:0]
+Creating decoders for process `\uart.$proc$soc_top_synth.v:1074$50'.
+     1/1: $0\baud_div_reg[7:0]
+Creating decoders for process `\uart.$proc$soc_top_synth.v:1040$38'.
+     1/6: $0\rx_sample_cnt[3:0]
+     2/6: $0\rx_bit_cnt[3:0]
+     3/6: $0\rx_shift[7:0]
+     4/6: $0\rx_state[1:0]
+     5/6: $0\rx_ready[0:0]
+     6/6: $0\rx_data_reg[7:0]
+Creating decoders for process `\uart.$proc$soc_top_synth.v:1037$35'.
+Creating decoders for process `\uart.$proc$soc_top_synth.v:1014$30'.
+     1/4: $0\tx_state[0:0]
+     2/4: $0\tx_bit_cnt[3:0]
+     3/4: $0\tx_shift[9:0]
+     4/4: $0\tx_busy[0:0]
+Creating decoders for process `\uart.$proc$soc_top_synth.v:1005$25'.
+     1/1: $0\rx_baud_ctr[15:0]
+Creating decoders for process `\uart.$proc$soc_top_synth.v:998$20'.
+     1/1: $0\baud_ctr[15:0]
+Creating decoders for process `\timer.$proc$soc_top_synth.v:1174$18'.
+     1/1: $1\rdata[7:0]
+Creating decoders for process `\timer.$proc$soc_top_synth.v:1168$16'.
+     1/1: $0\count_reg[7:0]
+Creating decoders for process `\timer.$proc$soc_top_synth.v:1160$11'.
+     1/2: $0\enable[0:0]
+     2/2: $0\top_reg[7:0]
+Creating decoders for process `\alu.$proc$soc_top_synth.v:535$188'.
+     1/6: $1\flags[3:0] [3]
+     2/6: $1\flags[3:0] [1]
+     3/6: $1\flags[3:0] [2]
+     4/6: $1\flags[3:0] [0]
+     5/6: $1\result[7:0]
+     6/6: $1\sum[8:0]
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:504$185'.
+     1/1: $0\sp[7:0]
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:482$184'.
+     1/3: $0\sr[7:0] [6:4]
+     2/3: $0\sr[7:0] [3:0]
+     3/3: $0\sr[7:0] [7]
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:475$183'.
+     1/1: $0\ir[15:0]
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:468$182'.
+     1/1: $0\pc_current_reg[11:0]
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:446$181'.
+     1/1: $0\pc[11:0]
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:423$170'.
+     1/1: $0\ret_pc_hi[3:0]
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:417$161'.
+     1/3: $1$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$169
+     2/3: $1$memwr$\regfile$soc_top_synth.v:419$151_DATA[7:0]$168
+     3/3: $1$memwr$\regfile$soc_top_synth.v:419$151_ADDR[2:0]$167
+Creating decoders for process `\datapath.$proc$soc_top_synth.v:405$159'.
+     1/2: $0\alu_flags_reg[3:0]
+     2/2: $0\alu_result_reg[7:0]
+Creating decoders for process `\control_unit.$proc$soc_top_synth.v:693$146'.
+     1/84: $4\flag_we[0:0]
+     2/84: $4\reg_wr_src[0:0]
+     3/84: $4\reg_wr_addr[2:0]
+     4/84: $4\reg_we[0:0]
+     5/84: $3\flag_we[0:0]
+     6/84: $3\reg_wr_src[0:0]
+     7/84: $3\reg_wr_addr[2:0]
+     8/84: $3\reg_we[0:0]
+     9/84: $2\flag_we[0:0]
+    10/84: $2\reg_wr_src[0:0]
+    11/84: $2\reg_wr_addr[2:0]
+    12/84: $2\reg_we[0:0]
+    13/84: $5\pc_load[0:0]
+    14/84: $5\pc_src[1:0]
+    15/84: $7\sp_inc[0:0]
+    16/84: $7\dmem_addr_src[0:0]
+    17/84: $7\dmem_re[0:0]
+    18/84: $5\dmem_wdata_sel[1:0]
+    19/84: $5\sp_dec[0:0]
+    20/84: $6\dmem_addr_src[0:0]
+    21/84: $5\dmem_we[0:0]
+    22/84: $6\sp_inc[0:0]
+    23/84: $4\pc_src[1:0]
+    24/84: $4\pc_load[0:0]
+    25/84: $6\dmem_re[0:0]
+    26/84: $5\ret_hi_load[0:0]
+    27/84: $5\sp_inc[0:0]
+    28/84: $5\dmem_addr_src[0:0]
+    29/84: $5\dmem_re[0:0]
+    30/84: $4\dmem_wdata_sel[1:0]
+    31/84: $4\sp_dec[0:0]
+    32/84: $4\dmem_addr_src[0:0]
+    33/84: $4\dmem_we[0:0]
+    34/84: $4\ret_hi_load[0:0]
+    35/84: $4\sp_inc[0:0]
+    36/84: $4\dmem_re[0:0]
+    37/84: $4\reg_rd_addr_a[2:0]
+    38/84: $3\dmem_addr_src[0:0]
+    39/84: $3\dmem_we[0:0]
+    40/84: $3\ret_hi_load[0:0]
+    41/84: $3\dmem_wdata_sel[1:0]
+    42/84: $3\sp_dec[0:0]
+    43/84: $3\sp_inc[0:0]
+    44/84: $3\dmem_re[0:0]
+    45/84: $2\dmem_addr_src[0:0]
+    46/84: $2\dmem_re[0:0]
+    47/84: $2\ret_hi_load[0:0]
+    48/84: $2\dmem_wdata_sel[1:0]
+    49/84: $2\sp_dec[0:0]
+    50/84: $2\sp_inc[0:0]
+    51/84: $3\reg_rd_addr_a[2:0]
+    52/84: $2\dmem_we[0:0]
+    53/84: $3\pc_load[0:0]
+    54/84: $3\pc_src[1:0]
+    55/84: $2\alu_b_src[0:0]
+    56/84: $2\alu_op[3:0]
+    57/84: $2\reg_rd_addr_b[2:0]
+    58/84: $2\reg_rd_addr_a[2:0]
+    59/84: $2\pc_src[1:0]
+    60/84: $2\pc_load[0:0]
+    61/84: $1\pc_inc[0:0]
+    62/84: $1\ir_load[0:0]
+    63/84: $1\vec_lo[7:0]
+    64/84: $1\ret_hi_load[0:0]
+    65/84: $1\dmem_wdata_sel[1:0]
+    66/84: $1\irq_ack[0:0]
+    67/84: $1\i_bit_set[0:0]
+    68/84: $1\i_bit_clear[0:0]
+    69/84: $1\sp_dec[0:0]
+    70/84: $1\sp_inc[0:0]
+    71/84: $1\dmem_addr_src[0:0]
+    72/84: $1\alu_latch[0:0]
+    73/84: $1\flag_we[0:0]
+    74/84: $1\alu_b_src[0:0]
+    75/84: $1\alu_op[3:0]
+    76/84: $1\reg_wr_src[0:0]
+    77/84: $1\reg_wr_addr[2:0]
+    78/84: $1\reg_we[0:0]
+    79/84: $1\reg_rd_addr_b[2:0]
+    80/84: $1\reg_rd_addr_a[2:0]
+    81/84: $1\pc_src[1:0]
+    82/84: $1\pc_load[0:0]
+    83/84: $1\dmem_re[0:0]
+    84/84: $1\dmem_we[0:0]
+Creating decoders for process `\control_unit.$proc$soc_top_synth.v:665$141'.
+     1/5: $5\next_state[3:0]
+     2/5: $4\next_state[3:0]
+     3/5: $3\next_state[3:0]
+     4/5: $2\next_state[3:0]
+     5/5: $1\next_state[3:0]
+Creating decoders for process `\control_unit.$proc$soc_top_synth.v:659$140'.
+     1/1: $0\state[3:0]
+Creating decoders for process `\intr_ctrl.$proc$soc_top_synth.v:913$96'.
+Creating decoders for process `\intr_ctrl.$proc$soc_top_synth.v:894$90'.
+     1/2: $0\timer_src[0:0]
+     2/2: $0\pending[0:0]
+Creating decoders for process `\intr_ctrl.$proc$soc_top_synth.v:885$87'.
+     1/3: $0\ff2_prev[0:0]
+     2/3: $0\ff2[0:0]
+     3/3: $0\ff1[0:0]
+Creating decoders for process `\cpu_core.$proc$soc_top_synth.v:217$79'.
+     1/1: $1\stack_wdata_mux[7:0]
+Creating decoders for process `\data_mem.$proc$soc_top_synth.v:967$69'.
+     1/4: $4\rdata[7:0]
+     2/4: $3\rdata[7:0]
+     3/4: $2\rdata[7:0]
+     4/4: $1\rdata[7:0]
+Creating decoders for process `\data_mem.$proc$soc_top_synth.v:962$60'.
+     1/3: $1$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$68
+     2/3: $1$memwr$\sram$soc_top_synth.v:964$59_DATA[7:0]$67
+     3/3: $1$memwr$\sram$soc_top_synth.v:964$59_ADDR[7:0]$66
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\gpio.\rdata' from process `\gpio.$proc$soc_top_synth.v:1134$58'.
+No latch inferred for signal `\uart.\rdata' from process `\uart.$proc$soc_top_synth.v:1078$53'.
+No latch inferred for signal `\timer.\rdata' from process `\timer.$proc$soc_top_synth.v:1174$18'.
+No latch inferred for signal `\alu.\flags' from process `\alu.$proc$soc_top_synth.v:535$188'.
+No latch inferred for signal `\alu.\result' from process `\alu.$proc$soc_top_synth.v:535$188'.
+No latch inferred for signal `\alu.\sum' from process `\alu.$proc$soc_top_synth.v:535$188'.
+No latch inferred for signal `\control_unit.\dmem_we' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\dmem_re' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\pc_load' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\pc_src' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\ir_load' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\pc_inc' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\reg_rd_addr_a' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\reg_rd_addr_b' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\reg_we' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\reg_wr_addr' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\reg_wr_src' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\alu_op' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\alu_b_src' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\flag_we' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\alu_latch' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\dmem_addr_src' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\sp_inc' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\sp_dec' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\i_bit_clear' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\i_bit_set' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\irq_ack' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\dmem_wdata_sel' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\ret_hi_load' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\vec_lo' from process `\control_unit.$proc$soc_top_synth.v:693$146'.
+No latch inferred for signal `\control_unit.\next_state' from process `\control_unit.$proc$soc_top_synth.v:665$141'.
+No latch inferred for signal `\intr_ctrl.\is_timer_irq_out' from process `\intr_ctrl.$proc$soc_top_synth.v:913$96'.
+No latch inferred for signal `\cpu_core.\stack_wdata_mux' from process `\cpu_core.$proc$soc_top_synth.v:217$79'.
+No latch inferred for signal `\data_mem.\rdata' from process `\data_mem.$proc$soc_top_synth.v:967$69'.
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gpio.\dir_reg' using process `\gpio.$proc$soc_top_synth.v:1122$55'.
+  created $dff cell `$procdff$2112' with positive edge clock.
+Creating register for signal `\gpio.\out_reg' using process `\gpio.$proc$soc_top_synth.v:1122$55'.
+  created $dff cell `$procdff$2113' with positive edge clock.
+Creating register for signal `\gpio.\pin_ff1' using process `\gpio.$proc$soc_top_synth.v:1116$54'.
+  created $dff cell `$procdff$2114' with positive edge clock.
+Creating register for signal `\gpio.\pin_ff2' using process `\gpio.$proc$soc_top_synth.v:1116$54'.
+  created $dff cell `$procdff$2115' with positive edge clock.
+Creating register for signal `\uart.\baud_div_reg' using process `\uart.$proc$soc_top_synth.v:1074$50'.
+  created $dff cell `$procdff$2116' with positive edge clock.
+Creating register for signal `\uart.\rx_data_reg' using process `\uart.$proc$soc_top_synth.v:1040$38'.
+  created $dff cell `$procdff$2117' with positive edge clock.
+Creating register for signal `\uart.\rx_ready' using process `\uart.$proc$soc_top_synth.v:1040$38'.
+  created $dff cell `$procdff$2118' with positive edge clock.
+Creating register for signal `\uart.\rx_state' using process `\uart.$proc$soc_top_synth.v:1040$38'.
+  created $dff cell `$procdff$2119' with positive edge clock.
+Creating register for signal `\uart.\rx_shift' using process `\uart.$proc$soc_top_synth.v:1040$38'.
+  created $dff cell `$procdff$2120' with positive edge clock.
+Creating register for signal `\uart.\rx_bit_cnt' using process `\uart.$proc$soc_top_synth.v:1040$38'.
+  created $dff cell `$procdff$2121' with positive edge clock.
+Creating register for signal `\uart.\rx_sample_cnt' using process `\uart.$proc$soc_top_synth.v:1040$38'.
+  created $dff cell `$procdff$2122' with positive edge clock.
+Creating register for signal `\uart.\rx_ff1' using process `\uart.$proc$soc_top_synth.v:1037$35'.
+  created $dff cell `$procdff$2123' with positive edge clock.
+Creating register for signal `\uart.\rx_ff2' using process `\uart.$proc$soc_top_synth.v:1037$35'.
+  created $dff cell `$procdff$2124' with positive edge clock.
+Creating register for signal `\uart.\rx_ff2_prev' using process `\uart.$proc$soc_top_synth.v:1037$35'.
+  created $dff cell `$procdff$2125' with positive edge clock.
+Creating register for signal `\uart.\tx_busy' using process `\uart.$proc$soc_top_synth.v:1014$30'.
+  created $dff cell `$procdff$2126' with positive edge clock.
+Creating register for signal `\uart.\tx_shift' using process `\uart.$proc$soc_top_synth.v:1014$30'.
+  created $dff cell `$procdff$2127' with positive edge clock.
+Creating register for signal `\uart.\tx_bit_cnt' using process `\uart.$proc$soc_top_synth.v:1014$30'.
+  created $dff cell `$procdff$2128' with positive edge clock.
+Creating register for signal `\uart.\tx_state' using process `\uart.$proc$soc_top_synth.v:1014$30'.
+  created $dff cell `$procdff$2129' with positive edge clock.
+Creating register for signal `\uart.\rx_baud_ctr' using process `\uart.$proc$soc_top_synth.v:1005$25'.
+  created $dff cell `$procdff$2130' with positive edge clock.
+Creating register for signal `\uart.\baud_ctr' using process `\uart.$proc$soc_top_synth.v:998$20'.
+  created $dff cell `$procdff$2131' with positive edge clock.
+Creating register for signal `\timer.\count_reg' using process `\timer.$proc$soc_top_synth.v:1168$16'.
+  created $dff cell `$procdff$2132' with positive edge clock.
+Creating register for signal `\timer.\top_reg' using process `\timer.$proc$soc_top_synth.v:1160$11'.
+  created $dff cell `$procdff$2133' with positive edge clock.
+Creating register for signal `\timer.\enable' using process `\timer.$proc$soc_top_synth.v:1160$11'.
+  created $dff cell `$procdff$2134' with positive edge clock.
+Creating register for signal `\datapath.\sp' using process `\datapath.$proc$soc_top_synth.v:504$185'.
+  created $dff cell `$procdff$2135' with positive edge clock.
+Creating register for signal `\datapath.\sr' using process `\datapath.$proc$soc_top_synth.v:482$184'.
+  created $dff cell `$procdff$2136' with positive edge clock.
+Creating register for signal `\datapath.\ir' using process `\datapath.$proc$soc_top_synth.v:475$183'.
+  created $dff cell `$procdff$2137' with positive edge clock.
+Creating register for signal `\datapath.\pc_current_reg' using process `\datapath.$proc$soc_top_synth.v:468$182'.
+  created $dff cell `$procdff$2138' with positive edge clock.
+Creating register for signal `\datapath.\pc' using process `\datapath.$proc$soc_top_synth.v:446$181'.
+  created $dff cell `$procdff$2139' with positive edge clock.
+Creating register for signal `\datapath.\ret_pc_hi' using process `\datapath.$proc$soc_top_synth.v:423$170'.
+  created $dff cell `$procdff$2140' with positive edge clock.
+Creating register for signal `\datapath.$memwr$\regfile$soc_top_synth.v:419$151_ADDR' using process `\datapath.$proc$soc_top_synth.v:417$161'.
+  created $dff cell `$procdff$2141' with positive edge clock.
+Creating register for signal `\datapath.$memwr$\regfile$soc_top_synth.v:419$151_DATA' using process `\datapath.$proc$soc_top_synth.v:417$161'.
+  created $dff cell `$procdff$2142' with positive edge clock.
+Creating register for signal `\datapath.$memwr$\regfile$soc_top_synth.v:419$151_EN' using process `\datapath.$proc$soc_top_synth.v:417$161'.
+  created $dff cell `$procdff$2143' with positive edge clock.
+Creating register for signal `\datapath.\alu_result_reg' using process `\datapath.$proc$soc_top_synth.v:405$159'.
+  created $dff cell `$procdff$2144' with positive edge clock.
+Creating register for signal `\datapath.\alu_flags_reg' using process `\datapath.$proc$soc_top_synth.v:405$159'.
+  created $dff cell `$procdff$2145' with positive edge clock.
+Creating register for signal `\control_unit.\state' using process `\control_unit.$proc$soc_top_synth.v:659$140'.
+  created $dff cell `$procdff$2146' with positive edge clock.
+Creating register for signal `\intr_ctrl.\pending' using process `\intr_ctrl.$proc$soc_top_synth.v:894$90'.
+  created $dff cell `$procdff$2147' with positive edge clock.
+Creating register for signal `\intr_ctrl.\timer_src' using process `\intr_ctrl.$proc$soc_top_synth.v:894$90'.
+  created $dff cell `$procdff$2148' with positive edge clock.
+Creating register for signal `\intr_ctrl.\ff1' using process `\intr_ctrl.$proc$soc_top_synth.v:885$87'.
+  created $dff cell `$procdff$2149' with positive edge clock.
+Creating register for signal `\intr_ctrl.\ff2' using process `\intr_ctrl.$proc$soc_top_synth.v:885$87'.
+  created $dff cell `$procdff$2150' with positive edge clock.
+Creating register for signal `\intr_ctrl.\ff2_prev' using process `\intr_ctrl.$proc$soc_top_synth.v:885$87'.
+  created $dff cell `$procdff$2151' with positive edge clock.
+Creating register for signal `\data_mem.$memwr$\sram$soc_top_synth.v:964$59_ADDR' using process `\data_mem.$proc$soc_top_synth.v:962$60'.
+  created $dff cell `$procdff$2152' with positive edge clock.
+Creating register for signal `\data_mem.$memwr$\sram$soc_top_synth.v:964$59_DATA' using process `\data_mem.$proc$soc_top_synth.v:962$60'.
+  created $dff cell `$procdff$2153' with positive edge clock.
+Creating register for signal `\data_mem.$memwr$\sram$soc_top_synth.v:964$59_EN' using process `\data_mem.$proc$soc_top_synth.v:962$60'.
+  created $dff cell `$procdff$2154' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\gpio.$proc$soc_top_synth.v:1134$58'.
+Removing empty process `gpio.$proc$soc_top_synth.v:1134$58'.
+Found and cleaned up 4 empty switches in `\gpio.$proc$soc_top_synth.v:1122$55'.
+Removing empty process `gpio.$proc$soc_top_synth.v:1122$55'.
+Removing empty process `gpio.$proc$soc_top_synth.v:1116$54'.
+Found and cleaned up 1 empty switch in `\uart.$proc$soc_top_synth.v:1078$53'.
+Removing empty process `uart.$proc$soc_top_synth.v:1078$53'.
+Found and cleaned up 2 empty switches in `\uart.$proc$soc_top_synth.v:1074$50'.
+Removing empty process `uart.$proc$soc_top_synth.v:1074$50'.
+Found and cleaned up 13 empty switches in `\uart.$proc$soc_top_synth.v:1040$38'.
+Removing empty process `uart.$proc$soc_top_synth.v:1040$38'.
+Removing empty process `uart.$proc$soc_top_synth.v:1037$35'.
+Found and cleaned up 5 empty switches in `\uart.$proc$soc_top_synth.v:1014$30'.
+Removing empty process `uart.$proc$soc_top_synth.v:1014$30'.
+Found and cleaned up 1 empty switch in `\uart.$proc$soc_top_synth.v:1005$25'.
+Removing empty process `uart.$proc$soc_top_synth.v:1005$25'.
+Found and cleaned up 1 empty switch in `\uart.$proc$soc_top_synth.v:998$20'.
+Removing empty process `uart.$proc$soc_top_synth.v:998$20'.
+Found and cleaned up 1 empty switch in `\timer.$proc$soc_top_synth.v:1174$18'.
+Removing empty process `timer.$proc$soc_top_synth.v:1174$18'.
+Found and cleaned up 3 empty switches in `\timer.$proc$soc_top_synth.v:1168$16'.
+Removing empty process `timer.$proc$soc_top_synth.v:1168$16'.
+Found and cleaned up 4 empty switches in `\timer.$proc$soc_top_synth.v:1160$11'.
+Removing empty process `timer.$proc$soc_top_synth.v:1160$11'.
+Found and cleaned up 1 empty switch in `\alu.$proc$soc_top_synth.v:535$188'.
+Removing empty process `alu.$proc$soc_top_synth.v:535$188'.
+Found and cleaned up 3 empty switches in `\datapath.$proc$soc_top_synth.v:504$185'.
+Removing empty process `datapath.$proc$soc_top_synth.v:504$185'.
+Found and cleaned up 4 empty switches in `\datapath.$proc$soc_top_synth.v:482$184'.
+Removing empty process `datapath.$proc$soc_top_synth.v:482$184'.
+Found and cleaned up 2 empty switches in `\datapath.$proc$soc_top_synth.v:475$183'.
+Removing empty process `datapath.$proc$soc_top_synth.v:475$183'.
+Found and cleaned up 1 empty switch in `\datapath.$proc$soc_top_synth.v:468$182'.
+Removing empty process `datapath.$proc$soc_top_synth.v:468$182'.
+Found and cleaned up 3 empty switches in `\datapath.$proc$soc_top_synth.v:446$181'.
+Removing empty process `datapath.$proc$soc_top_synth.v:446$181'.
+Found and cleaned up 2 empty switches in `\datapath.$proc$soc_top_synth.v:423$170'.
+Removing empty process `datapath.$proc$soc_top_synth.v:423$170'.
+Found and cleaned up 1 empty switch in `\datapath.$proc$soc_top_synth.v:417$161'.
+Removing empty process `datapath.$proc$soc_top_synth.v:417$161'.
+Found and cleaned up 2 empty switches in `\datapath.$proc$soc_top_synth.v:405$159'.
+Removing empty process `datapath.$proc$soc_top_synth.v:405$159'.
+Found and cleaned up 12 empty switches in `\control_unit.$proc$soc_top_synth.v:693$146'.
+Removing empty process `control_unit.$proc$soc_top_synth.v:693$146'.
+Found and cleaned up 5 empty switches in `\control_unit.$proc$soc_top_synth.v:665$141'.
+Removing empty process `control_unit.$proc$soc_top_synth.v:665$141'.
+Found and cleaned up 1 empty switch in `\control_unit.$proc$soc_top_synth.v:659$140'.
+Removing empty process `control_unit.$proc$soc_top_synth.v:659$140'.
+Removing empty process `intr_ctrl.$proc$soc_top_synth.v:913$96'.
+Found and cleaned up 4 empty switches in `\intr_ctrl.$proc$soc_top_synth.v:894$90'.
+Removing empty process `intr_ctrl.$proc$soc_top_synth.v:894$90'.
+Found and cleaned up 1 empty switch in `\intr_ctrl.$proc$soc_top_synth.v:885$87'.
+Removing empty process `intr_ctrl.$proc$soc_top_synth.v:885$87'.
+Found and cleaned up 1 empty switch in `\cpu_core.$proc$soc_top_synth.v:217$79'.
+Removing empty process `cpu_core.$proc$soc_top_synth.v:217$79'.
+Found and cleaned up 4 empty switches in `\data_mem.$proc$soc_top_synth.v:967$69'.
+Removing empty process `data_mem.$proc$soc_top_synth.v:967$69'.
+Found and cleaned up 1 empty switch in `\data_mem.$proc$soc_top_synth.v:962$60'.
+Removing empty process `data_mem.$proc$soc_top_synth.v:962$60'.
+Cleaned up 84 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpio.
+Optimizing module uart.
+<suppressed ~12 debug messages>
+Optimizing module timer.
+Optimizing module soc_top.
+Optimizing module formal_top.
+Optimizing module alu.
+<suppressed ~14 debug messages>
+Optimizing module datapath.
+<suppressed ~4 debug messages>
+Optimizing module control_unit.
+<suppressed ~6 debug messages>
+Optimizing module intr_ctrl.
+Optimizing module prog_mem.
+Optimizing module cpu_core.
+<suppressed ~1 debug messages>
+Optimizing module data_mem.
+
+3.4. Executing FUTURE pass.
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpio.
+Optimizing module uart.
+Optimizing module timer.
+Optimizing module soc_top.
+Optimizing module formal_top.
+Optimizing module alu.
+Optimizing module datapath.
+Optimizing module control_unit.
+Optimizing module intr_ctrl.
+Optimizing module prog_mem.
+Optimizing module cpu_core.
+Optimizing module data_mem.
+
+3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpio..
+Finding unused cells or wires in module \uart..
+Finding unused cells or wires in module \timer..
+Finding unused cells or wires in module \soc_top..
+Finding unused cells or wires in module \formal_top..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \datapath..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \intr_ctrl..
+Finding unused cells or wires in module \prog_mem..
+Finding unused cells or wires in module \cpu_core..
+Finding unused cells or wires in module \data_mem..
+Removed 11 unused cells and 496 unused wires.
+<suppressed ~25 debug messages>
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module alu...
+Checking module control_unit...
+Checking module cpu_core...
+Checking module data_mem...
+Checking module datapath...
+Checking module formal_top...
+Checking module gpio...
+Checking module intr_ctrl...
+Checking module prog_mem...
+Checking module soc_top...
+Checking module timer...
+Checking module uart...
+Found and reported 0 problems.
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module control_unit.
+Optimizing module cpu_core.
+Optimizing module data_mem.
+Optimizing module datapath.
+Optimizing module formal_top.
+Optimizing module gpio.
+Optimizing module intr_ctrl.
+Optimizing module prog_mem.
+Optimizing module soc_top.
+Optimizing module timer.
+Optimizing module uart.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 68 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Computing hashes of 45 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+<suppressed ~69 debug messages>
+Finding identical cells in module `\control_unit'.
+Computing hashes of 427 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 277 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+<suppressed ~450 debug messages>
+Finding identical cells in module `\cpu_core'.
+Computing hashes of 12 cells of `\cpu_core'.
+Finding duplicate cells in `\cpu_core'.
+Finding identical cells in module `\data_mem'.
+Computing hashes of 25 cells of `\data_mem'.
+Finding duplicate cells in `\data_mem'.
+Computing hashes of 24 cells of `\data_mem'.
+Finding duplicate cells in `\data_mem'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\datapath'.
+Computing hashes of 56 cells of `\datapath'.
+Finding duplicate cells in `\datapath'.
+Finding identical cells in module `\formal_top'.
+Computing hashes of 0 cells of `\formal_top'.
+Finding duplicate cells in `\formal_top'.
+Finding identical cells in module `\gpio'.
+Computing hashes of 16 cells of `\gpio'.
+Finding duplicate cells in `\gpio'.
+Computing hashes of 14 cells of `\gpio'.
+Finding duplicate cells in `\gpio'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\intr_ctrl'.
+Computing hashes of 24 cells of `\intr_ctrl'.
+Finding duplicate cells in `\intr_ctrl'.
+Computing hashes of 23 cells of `\intr_ctrl'.
+Finding duplicate cells in `\intr_ctrl'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\prog_mem'.
+Computing hashes of 2 cells of `\prog_mem'.
+Finding duplicate cells in `\prog_mem'.
+Finding identical cells in module `\soc_top'.
+Computing hashes of 16 cells of `\soc_top'.
+Finding duplicate cells in `\soc_top'.
+Computing hashes of 14 cells of `\soc_top'.
+Finding duplicate cells in `\soc_top'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\timer'.
+Computing hashes of 21 cells of `\timer'.
+Finding duplicate cells in `\timer'.
+Computing hashes of 19 cells of `\timer'.
+Finding duplicate cells in `\timer'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\uart'.
+Computing hashes of 129 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Computing hashes of 112 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+<suppressed ~51 debug messages>
+Removed a total of 198 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1525.
+    dead port 2/2 on $mux $procmux$1527.
+    dead port 2/2 on $mux $procmux$1545.
+    dead port 2/2 on $mux $procmux$1547.
+    dead port 2/2 on $mux $procmux$1570.
+    dead port 2/2 on $mux $procmux$1599.
+    dead port 1/2 on $mux $procmux$1016.
+    dead port 1/2 on $mux $procmux$1019.
+    dead port 1/2 on $mux $procmux$1022.
+    dead port 2/2 on $mux $procmux$1620.
+    dead port 2/2 on $mux $procmux$1024.
+    dead port 1/2 on $mux $procmux$1041.
+    dead port 2/2 on $mux $procmux$1640.
+    dead port 1/2 on $mux $procmux$1044.
+    dead port 1/2 on $mux $procmux$1047.
+    dead port 2/2 on $mux $procmux$1049.
+    dead port 2/2 on $mux $procmux$1659.
+    dead port 1/2 on $mux $procmux$1066.
+    dead port 1/2 on $mux $procmux$1069.
+    dead port 1/2 on $mux $procmux$1072.
+    dead port 2/2 on $mux $procmux$1678.
+    dead port 2/2 on $mux $procmux$1074.
+    dead port 1/2 on $mux $procmux$1091.
+    dead port 1/2 on $mux $procmux$1094.
+    dead port 2/2 on $mux $procmux$1096.
+    dead port 1/2 on $mux $procmux$1113.
+    dead port 1/2 on $mux $procmux$1116.
+    dead port 2/2 on $mux $procmux$1118.
+    dead port 1/2 on $mux $procmux$1135.
+    dead port 1/2 on $mux $procmux$1138.
+    dead port 2/2 on $mux $procmux$1140.
+    dead port 1/2 on $mux $procmux$1157.
+    dead port 1/2 on $mux $procmux$1160.
+    dead port 2/2 on $mux $procmux$1162.
+    dead port 1/2 on $mux $procmux$1179.
+    dead port 1/2 on $mux $procmux$1182.
+    dead port 2/2 on $mux $procmux$1184.
+    dead port 1/2 on $mux $procmux$1201.
+    dead port 1/2 on $mux $procmux$1204.
+    dead port 2/2 on $mux $procmux$1206.
+    dead port 1/2 on $mux $procmux$1223.
+    dead port 1/2 on $mux $procmux$1226.
+    dead port 2/2 on $mux $procmux$1228.
+    dead port 1/2 on $mux $procmux$1244.
+    dead port 2/2 on $mux $procmux$1246.
+    dead port 1/2 on $mux $procmux$1263.
+    dead port 2/2 on $mux $procmux$1265.
+    dead port 1/2 on $mux $procmux$1282.
+    dead port 2/2 on $mux $procmux$1284.
+    dead port 1/2 on $mux $procmux$1301.
+    dead port 2/2 on $mux $procmux$1303.
+    dead port 1/2 on $mux $procmux$1949.
+    dead port 1/2 on $mux $procmux$1952.
+    dead port 1/2 on $mux $procmux$1955.
+    dead port 2/2 on $mux $procmux$1957.
+    dead port 1/2 on $mux $procmux$1975.
+    dead port 1/2 on $mux $procmux$1978.
+    dead port 2/2 on $mux $procmux$1980.
+    dead port 1/2 on $mux $procmux$1998.
+    dead port 2/2 on $mux $procmux$2000.
+    dead port 1/2 on $mux $procmux$1320.
+    dead port 2/2 on $mux $procmux$2017.
+    dead port 2/2 on $mux $procmux$1322.
+    dead port 1/2 on $mux $procmux$1339.
+    dead port 2/2 on $mux $procmux$1341.
+    dead port 1/2 on $mux $procmux$1358.
+    dead port 2/2 on $mux $procmux$1360.
+    dead port 1/2 on $mux $procmux$1377.
+    dead port 2/2 on $mux $procmux$1379.
+    dead port 1/2 on $mux $procmux$575.
+    dead port 1/2 on $mux $procmux$578.
+    dead port 2/2 on $mux $procmux$580.
+    dead port 1/2 on $mux $procmux$595.
+    dead port 1/2 on $mux $procmux$598.
+    dead port 2/2 on $mux $procmux$600.
+    dead port 2/2 on $mux $procmux$1395.
+    dead port 1/2 on $mux $procmux$615.
+    dead port 1/2 on $mux $procmux$618.
+    dead port 2/2 on $mux $procmux$620.
+    dead port 1/2 on $mux $procmux$635.
+    dead port 1/2 on $mux $procmux$638.
+    dead port 2/2 on $mux $procmux$640.
+    dead port 1/2 on $mux $procmux$655.
+    dead port 2/2 on $mux $procmux$657.
+    dead port 2/2 on $mux $procmux$1411.
+    dead port 1/2 on $mux $procmux$672.
+    dead port 2/2 on $mux $procmux$674.
+    dead port 1/2 on $mux $procmux$689.
+    dead port 2/2 on $mux $procmux$691.
+    dead port 1/2 on $mux $procmux$706.
+    dead port 2/2 on $mux $procmux$708.
+    dead port 2/2 on $mux $procmux$1427.
+    dead port 2/2 on $mux $procmux$722.
+    dead port 2/2 on $mux $procmux$736.
+    dead port 2/2 on $mux $procmux$750.
+    dead port 2/2 on $mux $procmux$1443.
+    dead port 2/2 on $mux $procmux$764.
+    dead port 1/2 on $mux $procmux$780.
+    dead port 2/2 on $mux $procmux$782.
+    dead port 1/2 on $mux $procmux$798.
+    dead port 2/2 on $mux $procmux$800.
+    dead port 2/2 on $mux $procmux$1459.
+    dead port 1/2 on $mux $procmux$816.
+    dead port 2/2 on $mux $procmux$818.
+    dead port 1/2 on $mux $procmux$834.
+    dead port 2/2 on $mux $procmux$836.
+    dead port 1/2 on $mux $procmux$852.
+    dead port 2/2 on $mux $procmux$854.
+    dead port 2/2 on $mux $procmux$1475.
+    dead port 2/2 on $mux $procmux$869.
+    dead port 2/2 on $mux $procmux$884.
+    dead port 2/2 on $mux $procmux$899.
+    dead port 2/2 on $mux $procmux$1491.
+    dead port 2/2 on $mux $procmux$914.
+    dead port 2/2 on $mux $procmux$929.
+    dead port 2/2 on $mux $procmux$944.
+    dead port 2/2 on $mux $procmux$1507.
+    dead port 2/2 on $mux $procmux$959.
+    dead port 2/2 on $mux $procmux$974.
+    dead port 1/2 on $mux $procmux$991.
+    dead port 1/2 on $mux $procmux$994.
+    dead port 1/2 on $mux $procmux$997.
+    dead port 2/2 on $mux $procmux$999.
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$2077.
+    dead port 1/2 on $mux $procmux$2080.
+    dead port 1/2 on $mux $procmux$2083.
+    dead port 1/2 on $mux $procmux$2089.
+    dead port 1/2 on $mux $procmux$2092.
+    dead port 1/2 on $mux $procmux$2098.
+Running muxtree optimizer on module \datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \formal_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \intr_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_mem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$359: \tx_state -> 1'0
+      Replacing known input bits on port A of cell $procmux$357: \tx_state -> 1'1
+      Replacing known input bits on port A of cell $procmux$355: \tx_state -> 1'1
+      Replacing known input bits on port A of cell $procmux$361: \tx_state -> 1'0
+  Analyzing evaluation results.
+Removed 129 multiplexer ports.
+<suppressed ~454 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \control_unit.
+    New ctrl vector for $pmux cell $procmux$1915: { $procmux$1000_CMP $procmux$1733_CMP $auto$opt_reduce.cc:137:opt_pmux$2158 }
+    New ctrl vector for $pmux cell $procmux$1674: { $auto$opt_reduce.cc:137:opt_pmux$2160 $procmux$1526_CMP }
+    New ctrl vector for $pmux cell $procmux$1927: { $procmux$1000_CMP $procmux$1733_CMP $auto$opt_reduce.cc:137:opt_pmux$2162 }
+    New ctrl vector for $pmux cell $procmux$2020: { $procmux$1695_CMP $procmux$1886_CMP $procmux$1528_CMP $procmux$1000_CMP $procmux$1810_CMP $procmux$1732_CMP $procmux$1731_CMP $procmux$1730_CMP $procmux$1756_CMP $procmux$1749_CMP $procmux$1721_CMP $auto$opt_reduce.cc:137:opt_pmux$2164 }
+    New ctrl vector for $pmux cell $procmux$1763: { $procmux$1000_CMP $procmux$1733_CMP $auto$opt_reduce.cc:137:opt_pmux$2166 }
+    New ctrl vector for $pmux cell $procmux$1770: { $procmux$1000_CMP $procmux$1733_CMP $auto$opt_reduce.cc:137:opt_pmux$2168 }
+    New ctrl vector for $pmux cell $procmux$1617: $auto$opt_reduce.cc:137:opt_pmux$2170
+    New ctrl vector for $pmux cell $procmux$1777: { $procmux$1000_CMP $procmux$1733_CMP $auto$opt_reduce.cc:137:opt_pmux$2172 }
+    New ctrl vector for $pmux cell $procmux$1636: $auto$opt_reduce.cc:137:opt_pmux$2174
+    New ctrl vector for $pmux cell $procmux$1883: { $procmux$1528_CMP $auto$opt_reduce.cc:137:opt_pmux$2176 }
+    New ctrl vector for $pmux cell $procmux$1586: { $eq$soc_top_synth.v:637$98_Y $eq$soc_top_synth.v:637$99_Y $eq$soc_top_synth.v:637$101_Y $eq$soc_top_synth.v:638$103_Y $eq$soc_top_synth.v:638$105_Y $eq$soc_top_synth.v:638$107_Y $eq$soc_top_synth.v:639$109_Y $eq$soc_top_synth.v:639$111_Y $auto$opt_reduce.cc:137:opt_pmux$2178 }
+    New ctrl vector for $pmux cell $procmux$1898: { $procmux$1528_CMP $auto$opt_reduce.cc:137:opt_pmux$2180 }
+    New ctrl vector for $pmux cell $procmux$1655: { $auto$opt_reduce.cc:137:opt_pmux$2182 $procmux$1526_CMP }
+    New ctrl vector for $pmux cell $procmux$1909: { $procmux$1528_CMP $procmux$1733_CMP $auto$opt_reduce.cc:137:opt_pmux$2184 }
+  Optimizing cells in module \control_unit.
+  Optimizing cells in module \cpu_core.
+  Optimizing cells in module \data_mem.
+    Consolidated identical input bits for $mux cell $procmux$2104:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0]
+      New connections: $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [7:1] = { $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0] $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0] $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0] $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0] $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0] $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0] $0$memwr$\sram$soc_top_synth.v:964$59_EN[7:0]$63 [0] }
+  Optimizing cells in module \data_mem.
+  Optimizing cells in module \datapath.
+    Consolidated identical input bits for $mux cell $procmux$545:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0]
+      New connections: $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [7:1] = { $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0] $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0] $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0] $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0] $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0] $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0] $0$memwr$\regfile$soc_top_synth.v:419$151_EN[7:0]$164 [0] }
+  Optimizing cells in module \datapath.
+  Optimizing cells in module \formal_top.
+  Optimizing cells in module \gpio.
+  Optimizing cells in module \intr_ctrl.
+  Optimizing cells in module \prog_mem.
+  Optimizing cells in module \soc_top.
+  Optimizing cells in module \timer.
+  Optimizing cells in module \uart.
+Performed a total of 18 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 45 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\control_unit'.
+Computing hashes of 166 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 150 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 144 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 142 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 141 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+<suppressed ~75 debug messages>
+Finding identical cells in module `\cpu_core'.
+Computing hashes of 12 cells of `\cpu_core'.
+Finding duplicate cells in `\cpu_core'.
+Finding identical cells in module `\data_mem'.
+Computing hashes of 18 cells of `\data_mem'.
+Finding duplicate cells in `\data_mem'.
+Finding identical cells in module `\datapath'.
+Computing hashes of 56 cells of `\datapath'.
+Finding duplicate cells in `\datapath'.
+Finding identical cells in module `\formal_top'.
+Computing hashes of 0 cells of `\formal_top'.
+Finding duplicate cells in `\formal_top'.
+Finding identical cells in module `\gpio'.
+Computing hashes of 14 cells of `\gpio'.
+Finding duplicate cells in `\gpio'.
+Finding identical cells in module `\intr_ctrl'.
+Computing hashes of 23 cells of `\intr_ctrl'.
+Finding duplicate cells in `\intr_ctrl'.
+Finding identical cells in module `\prog_mem'.
+Computing hashes of 2 cells of `\prog_mem'.
+Finding duplicate cells in `\prog_mem'.
+Finding identical cells in module `\soc_top'.
+Computing hashes of 14 cells of `\soc_top'.
+Finding duplicate cells in `\soc_top'.
+Finding identical cells in module `\timer'.
+Computing hashes of 19 cells of `\timer'.
+Finding duplicate cells in `\timer'.
+Finding identical cells in module `\uart'.
+Computing hashes of 112 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Computing hashes of 111 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Computing hashes of 110 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+<suppressed ~6 debug messages>
+Removed a total of 27 cells.
+
+3.8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \cpu_core..
+Finding unused cells or wires in module \data_mem..
+Finding unused cells or wires in module \datapath..
+Finding unused cells or wires in module \formal_top..
+Finding unused cells or wires in module \gpio..
+Finding unused cells or wires in module \intr_ctrl..
+Finding unused cells or wires in module \prog_mem..
+Finding unused cells or wires in module \soc_top..
+Finding unused cells or wires in module \timer..
+Finding unused cells or wires in module \uart..
+Removed 0 unused cells and 355 unused wires.
+<suppressed ~8 debug messages>
+
+3.8.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module control_unit.
+Optimizing module cpu_core.
+Optimizing module data_mem.
+Optimizing module datapath.
+Optimizing module formal_top.
+Optimizing module gpio.
+Optimizing module intr_ctrl.
+Optimizing module prog_mem.
+Optimizing module soc_top.
+Optimizing module timer.
+Optimizing module uart.
+
+3.8.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \formal_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \intr_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_mem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~337 debug messages>
+
+3.8.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \control_unit.
+  Optimizing cells in module \cpu_core.
+  Optimizing cells in module \data_mem.
+  Optimizing cells in module \datapath.
+  Optimizing cells in module \formal_top.
+  Optimizing cells in module \gpio.
+  Optimizing cells in module \intr_ctrl.
+  Optimizing cells in module \prog_mem.
+  Optimizing cells in module \soc_top.
+  Optimizing cells in module \timer.
+  Optimizing cells in module \uart.
+    New ctrl vector for $pmux cell $procmux$255: { $procmux$272_CMP $procmux$269_CMP $auto$opt_reduce.cc:137:opt_pmux$2186 }
+  Optimizing cells in module \uart.
+Performed a total of 1 changes.
+
+3.8.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 45 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\control_unit'.
+Computing hashes of 141 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Finding identical cells in module `\cpu_core'.
+Computing hashes of 12 cells of `\cpu_core'.
+Finding duplicate cells in `\cpu_core'.
+Finding identical cells in module `\data_mem'.
+Computing hashes of 18 cells of `\data_mem'.
+Finding duplicate cells in `\data_mem'.
+Finding identical cells in module `\datapath'.
+Computing hashes of 56 cells of `\datapath'.
+Finding duplicate cells in `\datapath'.
+Finding identical cells in module `\formal_top'.
+Computing hashes of 0 cells of `\formal_top'.
+Finding duplicate cells in `\formal_top'.
+Finding identical cells in module `\gpio'.
+Computing hashes of 14 cells of `\gpio'.
+Finding duplicate cells in `\gpio'.
+Finding identical cells in module `\intr_ctrl'.
+Computing hashes of 23 cells of `\intr_ctrl'.
+Finding duplicate cells in `\intr_ctrl'.
+Finding identical cells in module `\prog_mem'.
+Computing hashes of 2 cells of `\prog_mem'.
+Finding duplicate cells in `\prog_mem'.
+Finding identical cells in module `\soc_top'.
+Computing hashes of 14 cells of `\soc_top'.
+Finding duplicate cells in `\soc_top'.
+Finding identical cells in module `\timer'.
+Computing hashes of 19 cells of `\timer'.
+Finding duplicate cells in `\timer'.
+Finding identical cells in module `\uart'.
+Computing hashes of 111 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Removed a total of 0 cells.
+
+3.8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \cpu_core..
+Finding unused cells or wires in module \data_mem..
+Finding unused cells or wires in module \datapath..
+Finding unused cells or wires in module \formal_top..
+Finding unused cells or wires in module \gpio..
+Finding unused cells or wires in module \intr_ctrl..
+Finding unused cells or wires in module \prog_mem..
+Finding unused cells or wires in module \soc_top..
+Finding unused cells or wires in module \timer..
+Finding unused cells or wires in module \uart..
+
+3.8.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module control_unit.
+Optimizing module cpu_core.
+Optimizing module data_mem.
+Optimizing module datapath.
+Optimizing module formal_top.
+Optimizing module gpio.
+Optimizing module intr_ctrl.
+Optimizing module prog_mem.
+Optimizing module soc_top.
+Optimizing module timer.
+Optimizing module uart.
+
+3.8.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \control_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cpu_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \data_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \datapath..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \formal_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \intr_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \prog_mem..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \soc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~335 debug messages>
+
+3.8.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu.
+  Optimizing cells in module \control_unit.
+  Optimizing cells in module \cpu_core.
+  Optimizing cells in module \data_mem.
+  Optimizing cells in module \datapath.
+  Optimizing cells in module \formal_top.
+  Optimizing cells in module \gpio.
+  Optimizing cells in module \intr_ctrl.
+  Optimizing cells in module \prog_mem.
+  Optimizing cells in module \soc_top.
+  Optimizing cells in module \timer.
+  Optimizing cells in module \uart.
+Performed a total of 0 changes.
+
+3.8.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 45 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\control_unit'.
+Computing hashes of 141 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Finding identical cells in module `\cpu_core'.
+Computing hashes of 12 cells of `\cpu_core'.
+Finding duplicate cells in `\cpu_core'.
+Finding identical cells in module `\data_mem'.
+Computing hashes of 18 cells of `\data_mem'.
+Finding duplicate cells in `\data_mem'.
+Finding identical cells in module `\datapath'.
+Computing hashes of 56 cells of `\datapath'.
+Finding duplicate cells in `\datapath'.
+Finding identical cells in module `\formal_top'.
+Computing hashes of 0 cells of `\formal_top'.
+Finding duplicate cells in `\formal_top'.
+Finding identical cells in module `\gpio'.
+Computing hashes of 14 cells of `\gpio'.
+Finding duplicate cells in `\gpio'.
+Finding identical cells in module `\intr_ctrl'.
+Computing hashes of 23 cells of `\intr_ctrl'.
+Finding duplicate cells in `\intr_ctrl'.
+Finding identical cells in module `\prog_mem'.
+Computing hashes of 2 cells of `\prog_mem'.
+Finding duplicate cells in `\prog_mem'.
+Finding identical cells in module `\soc_top'.
+Computing hashes of 14 cells of `\soc_top'.
+Finding duplicate cells in `\soc_top'.
+Finding identical cells in module `\timer'.
+Computing hashes of 19 cells of `\timer'.
+Finding duplicate cells in `\timer'.
+Finding identical cells in module `\uart'.
+Computing hashes of 111 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Removed a total of 0 cells.
+
+3.8.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \cpu_core..
+Finding unused cells or wires in module \data_mem..
+Finding unused cells or wires in module \datapath..
+Finding unused cells or wires in module \formal_top..
+Finding unused cells or wires in module \gpio..
+Finding unused cells or wires in module \intr_ctrl..
+Finding unused cells or wires in module \prog_mem..
+Finding unused cells or wires in module \soc_top..
+Finding unused cells or wires in module \timer..
+Finding unused cells or wires in module \uart..
+
+3.8.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module control_unit.
+Optimizing module cpu_core.
+Optimizing module data_mem.
+Optimizing module datapath.
+Optimizing module formal_top.
+Optimizing module gpio.
+Optimizing module intr_ctrl.
+Optimizing module prog_mem.
+Optimizing module soc_top.
+Optimizing module timer.
+Optimizing module uart.
+
+3.8.20. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 9) from port A of cell alu.$add$soc_top_synth.v:539$189 ($add).
+Removed top 1 bits (of 9) from port B of cell alu.$add$soc_top_synth.v:539$189 ($add).
+Removed top 1 bits (of 9) from port A of cell alu.$add$soc_top_synth.v:547$200 ($add).
+Removed top 1 bits (of 9) from port B of cell alu.$add$soc_top_synth.v:547$200 ($add).
+Removed top 8 bits (of 9) from port B of cell alu.$add$soc_top_synth.v:547$201 ($add).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$437_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$438_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$439_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell alu.$procmux$440_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell alu.$procmux$441_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell alu.$procmux$442_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell alu.$procmux$448_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell control_unit.$eq$soc_top_synth.v:637$99 ($eq).
+Removed top 2 bits (of 4) from port B of cell control_unit.$eq$soc_top_synth.v:637$101 ($eq).
+Removed top 2 bits (of 4) from port B of cell control_unit.$eq$soc_top_synth.v:638$103 ($eq).
+Removed top 1 bits (of 4) from port B of cell control_unit.$eq$soc_top_synth.v:638$105 ($eq).
+Removed top 1 bits (of 4) from port B of cell control_unit.$eq$soc_top_synth.v:638$107 ($eq).
+Removed top 1 bits (of 4) from port B of cell control_unit.$eq$soc_top_synth.v:639$109 ($eq).
+Removed top 1 bits (of 4) from port B of cell control_unit.$eq$soc_top_synth.v:639$111 ($eq).
+Removed top 2 bits (of 3) from port B of cell control_unit.$eq$soc_top_synth.v:649$122 ($eq).
+Removed top 1 bits (of 3) from port B of cell control_unit.$eq$soc_top_synth.v:650$124 ($eq).
+Removed top 1 bits (of 3) from port B of cell control_unit.$eq$soc_top_synth.v:651$125 ($eq).
+Removed top 3 bits (of 4) from mux cell control_unit.$ternary$soc_top_synth.v:677$144 ($mux).
+Removed top 1 bits (of 4) from mux cell control_unit.$ternary$soc_top_synth.v:679$145 ($mux).
+Removed top 4 bits (of 8) from mux cell control_unit.$ternary$soc_top_synth.v:843$150 ($mux).
+Removed top 2 bits (of 4) from port B of cell control_unit.$procmux$1000_CMP0 ($eq).
+Removed top 1 bits (of 2) from mux cell control_unit.$procmux$1088 ($mux).
+Removed top 1 bits (of 2) from mux cell control_unit.$procmux$1317 ($mux).
+Removed top 1 bits (of 2) from mux cell control_unit.$procmux$1441 ($mux).
+Removed top 2 bits (of 4) from port B of cell control_unit.$procmux$1528_CMP0 ($eq).
+Removed top 1 bits (of 2) from mux cell control_unit.$procmux$1543 ($mux).
+Removed top 4 bits (of 8) from mux cell control_unit.$procmux$1716 ($mux).
+Removed top 1 bits (of 4) from port B of cell control_unit.$procmux$1731_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell control_unit.$procmux$1732_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell control_unit.$procmux$1733_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell control_unit.$procmux$1810_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell control_unit.$procmux$1886_CMP0 ($eq).
+Removed top 1 bits (of 2) from wire control_unit.$2\dmem_wdata_sel[1:0].
+Removed top 1 bits (of 2) from wire control_unit.$3\dmem_wdata_sel[1:0].
+Removed top 1 bits (of 2) from wire control_unit.$3\pc_src[1:0].
+Removed top 1 bits (of 2) from wire control_unit.$4\dmem_wdata_sel[1:0].
+Removed top 3 bits (of 4) from wire control_unit.$ternary$soc_top_synth.v:677$144_Y.
+Removed top 1 bits (of 4) from wire control_unit.$ternary$soc_top_synth.v:679$145_Y.
+Removed top 4 bits (of 8) from wire control_unit.$ternary$soc_top_synth.v:843$150_Y.
+Removed top 7 bits (of 8) from port B of cell cpu_core.$sub$soc_top_synth.v:310$80 ($sub).
+Removed top 1 bits (of 2) from port B of cell cpu_core.$procmux$2071_CMP0 ($eq).
+Removed top 11 bits (of 12) from port B of cell datapath.$add$soc_top_synth.v:431$171 ($add).
+Removed top 1 bits (of 2) from port B of cell datapath.$eq$soc_top_synth.v:442$174 ($eq).
+Removed top 4 bits (of 12) from mux cell datapath.$ternary$soc_top_synth.v:443$177 ($mux).
+Removed top 7 bits (of 8) from port B of cell datapath.$sub$soc_top_synth.v:506$186 ($sub).
+Removed top 7 bits (of 8) from port B of cell datapath.$add$soc_top_synth.v:507$187 ($add).
+Removed top 4 bits (of 12) from wire datapath.$ternary$soc_top_synth.v:443$177_Y.
+Removed top 20 address bits (of 32) from memory init port prog_mem.$meminit$\mem$soc_top_synth.v:934$85 (mem).
+Removed top 31 bits (of 32) from port B of cell timer.$add$soc_top_synth.v:1171$17 ($add).
+Removed top 24 bits (of 32) from port Y of cell timer.$add$soc_top_synth.v:1171$17 ($add).
+Removed top 24 bits (of 32) from wire timer.$add$soc_top_synth.v:1171$17_Y.
+Removed top 8 bits (of 16) from port A of cell uart.$sub$soc_top_synth.v:999$22 ($sub).
+Removed top 15 bits (of 16) from port B of cell uart.$sub$soc_top_synth.v:999$22 ($sub).
+Removed top 7 bits (of 16) from port Y of cell uart.$sub$soc_top_synth.v:999$22 ($sub).
+Removed top 15 bits (of 16) from port B of cell uart.$sub$soc_top_synth.v:1000$23 ($sub).
+Removed top 12 bits (of 16) from port A of cell uart.$sub$soc_top_synth.v:1006$28 ($sub).
+Removed top 15 bits (of 16) from port B of cell uart.$sub$soc_top_synth.v:1006$28 ($sub).
+Removed top 11 bits (of 16) from port Y of cell uart.$sub$soc_top_synth.v:1006$28 ($sub).
+Removed top 15 bits (of 16) from port B of cell uart.$sub$soc_top_synth.v:1007$29 ($sub).
+Removed top 31 bits (of 32) from port B of cell uart.$add$soc_top_synth.v:1025$33 ($add).
+Removed top 28 bits (of 32) from port Y of cell uart.$add$soc_top_synth.v:1025$33 ($add).
+Removed top 31 bits (of 32) from port B of cell uart.$add$soc_top_synth.v:1049$41 ($add).
+Removed top 28 bits (of 32) from port Y of cell uart.$add$soc_top_synth.v:1049$41 ($add).
+Removed top 1 bits (of 4) from port B of cell uart.$eq$soc_top_synth.v:1050$42 ($eq).
+Removed top 31 bits (of 32) from port B of cell uart.$add$soc_top_synth.v:1059$46 ($add).
+Removed top 28 bits (of 32) from port Y of cell uart.$add$soc_top_synth.v:1059$46 ($add).
+Removed top 1 bits (of 4) from port B of cell uart.$eq$soc_top_synth.v:1060$47 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart.$procmux$269_CMP0 ($eq).
+Removed top 1 bits (of 10) from mux cell uart.$procmux$381 ($mux).
+Removed top 28 bits (of 32) from wire uart.$add$soc_top_synth.v:1025$33_Y.
+Removed top 28 bits (of 32) from wire uart.$add$soc_top_synth.v:1049$41_Y.
+Removed top 28 bits (of 32) from wire uart.$add$soc_top_synth.v:1059$46_Y.
+Removed top 1 bits (of 10) from wire uart.$procmux$381_Y.
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \cpu_core..
+Finding unused cells or wires in module \data_mem..
+Finding unused cells or wires in module \datapath..
+Finding unused cells or wires in module \formal_top..
+Finding unused cells or wires in module \gpio..
+Finding unused cells or wires in module \intr_ctrl..
+Finding unused cells or wires in module \prog_mem..
+Finding unused cells or wires in module \soc_top..
+Finding unused cells or wires in module \timer..
+Finding unused cells or wires in module \uart..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~4 debug messages>
+
+3.11. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu.
+Optimizing module control_unit.
+Optimizing module cpu_core.
+Optimizing module data_mem.
+Optimizing module datapath.
+Optimizing module formal_top.
+Optimizing module gpio.
+Optimizing module intr_ctrl.
+Optimizing module prog_mem.
+Optimizing module soc_top.
+Optimizing module timer.
+Optimizing module uart.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu'.
+Computing hashes of 45 cells of `\alu'.
+Finding duplicate cells in `\alu'.
+Finding identical cells in module `\control_unit'.
+Computing hashes of 141 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 139 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 138 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+Computing hashes of 137 cells of `\control_unit'.
+Finding duplicate cells in `\control_unit'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\cpu_core'.
+Computing hashes of 12 cells of `\cpu_core'.
+Finding duplicate cells in `\cpu_core'.
+Finding identical cells in module `\data_mem'.
+Computing hashes of 17 cells of `\data_mem'.
+Finding duplicate cells in `\data_mem'.
+Finding identical cells in module `\datapath'.
+Computing hashes of 54 cells of `\datapath'.
+Finding duplicate cells in `\datapath'.
+Finding identical cells in module `\formal_top'.
+Computing hashes of 0 cells of `\formal_top'.
+Finding duplicate cells in `\formal_top'.
+Finding identical cells in module `\gpio'.
+Computing hashes of 14 cells of `\gpio'.
+Finding duplicate cells in `\gpio'.
+Finding identical cells in module `\intr_ctrl'.
+Computing hashes of 23 cells of `\intr_ctrl'.
+Finding duplicate cells in `\intr_ctrl'.
+Finding identical cells in module `\prog_mem'.
+Computing hashes of 1 cells of `\prog_mem'.
+Finding duplicate cells in `\prog_mem'.
+Finding identical cells in module `\soc_top'.
+Computing hashes of 14 cells of `\soc_top'.
+Finding duplicate cells in `\soc_top'.
+Finding identical cells in module `\timer'.
+Computing hashes of 19 cells of `\timer'.
+Finding duplicate cells in `\timer'.
+Finding identical cells in module `\uart'.
+Computing hashes of 111 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Removed a total of 4 cells.
+
+3.12.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \control_unit..
+Finding unused cells or wires in module \cpu_core..
+Finding unused cells or wires in module \data_mem..
+Finding unused cells or wires in module \datapath..
+Finding unused cells or wires in module \formal_top..
+Finding unused cells or wires in module \gpio..
+Finding unused cells or wires in module \intr_ctrl..
+Finding unused cells or wires in module \prog_mem..
+Finding unused cells or wires in module \soc_top..
+Finding unused cells or wires in module \timer..
+Finding unused cells or wires in module \uart..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.12.4. Finished fast OPT passes.
+
+3.13. Printing statistics.
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       45 wires
+      131 wire bits
+        5 public wires
+       32 public wire bits
+        5 ports
+       32 port bits
+       45 cells
+        3   $add
+        9   $and
+        9   $eq
+        9   $logic_not
+        6   $not
+        3   $or
+        5   $pmux
+        1   $xor
+
+=== control_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      146 wires
+      236 wire bits
+       41 public wires
+       86 public wire bits
+       30 ports
+       66 port bits
+      137 cells
+        2   $and
+        1   $dff
+       35   $eq
+        3   $logic_not
+        1   $logic_or
+       57   $mux
+        4   $not
+        9   $or
+       15   $pmux
+       10   $reduce_or
+
+=== cpu_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+      202 wire bits
+       47 public wires
+      190 public wire bits
+       11 ports
+       58 port bits
+        9 cells
+        3   $eq
+        1   $logic_not
+        3   $mux
+        1   $pmux
+        1   $sub
+        3 submodules
+        1   control_unit
+        1   datapath
+        1   intr_ctrl
+
+=== data_mem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       26 wires
+      117 wire bits
+       10 public wires
+       52 public wire bits
+       10 ports
+       52 port bits
+       17 cells
+        2   $ge
+        4   $le
+        3   $logic_and
+        1   $mem_v2
+        7   $mux
+
+=== datapath ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       85 wires
+      535 wire bits
+       48 public wires
+      290 public wire bits
+       32 ports
+      146 port bits
+       53 cells
+        3   $add
+        8   $dff
+        2   $eq
+        1   $logic_and
+        3   $logic_not
+        1   $mem_v2
+       32   $mux
+        1   $reduce_bool
+        1   $reduce_or
+        1   $sub
+        1 submodules
+        1   alu
+
+=== formal_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       12 wire bits
+        5 public wires
+       12 public wire bits
+        5 ports
+       12 port bits
+
+=== gpio ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       23 wires
+      142 wire bits
+       14 public wires
+       91 public wire bits
+        9 ports
+       51 port bits
+       14 cells
+        4   $dff
+        3   $eq
+        6   $mux
+        1   $pmux
+
+=== intr_ctrl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       29 wires
+       29 wire bits
+       14 public wires
+       14 public wire bits
+        8 ports
+        8 port bits
+       23 cells
+        5   $and
+        5   $dff
+       11   $mux
+        2   $not
+
+=== prog_mem ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+       28 wire bits
+        2 public wires
+       28 public wire bits
+        2 ports
+       28 port bits
+        1 cells
+        1   $mem_v2
+
+=== soc_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       27 wires
+      116 wire bits
+       19 public wires
+      108 public wire bits
+        8 ports
+       29 port bits
+        8 cells
+        5   $and
+        3   $eq
+        6 submodules
+        1   cpu_core
+        1   data_mem
+        1   gpio
+        1   prog_mem
+        1   timer
+        1   uart
+
+=== timer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       26 wires
+      110 wire bits
+       12 public wires
+       47 public wire bits
+        8 ports
+       29 port bits
+       19 cells
+        1   $add
+        1   $and
+        3   $dff
+        4   $eq
+        9   $mux
+        1   $pmux
+
+=== uart ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      120 wires
+      491 wire bits
+       29 public wires
+      120 public wire bits
+        9 ports
+       30 port bits
+      111 cells
+        3   $add
+        1   $and
+       16   $dff
+       12   $eq
+        3   $logic_and
+        3   $logic_not
+        2   $logic_or
+       56   $mux
+        2   $not
+        8   $pmux
+        1   $reduce_or
+        4   $sub
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+        - formal_top
+
+        +----------Count including submodules.
+        | 
+        5 wires
+       12 wire bits
+        5 public wires
+       12 public wire bits
+        5 ports
+       12 port bits
+        - memories
+        - memory bits
+        - processes
+        - cells
+
+3.14. Executing CHECK pass (checking for obvious problems).
+Checking module alu...
+Checking module control_unit...
+Checking module cpu_core...
+Checking module data_mem...
+Checking module datapath...
+Checking module formal_top...
+Checking module gpio...
+Checking module intr_ctrl...
+Checking module prog_mem...
+Checking module soc_top...
+Checking module timer...
+Checking module uart...
+Found and reported 0 problems.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `formal_top'. Setting top module to formal_top.
+
+4.1. Analyzing design hierarchy..
+Top module:  \formal_top
+
+4.2. Analyzing design hierarchy..
+Top module:  \formal_top
+Removing unused module `\alu'.
+Removing unused module `\control_unit'.
+Removing unused module `\cpu_core'.
+Removing unused module `\data_mem'.
+Removing unused module `\datapath'.
+Removing unused module `\gpio'.
+Removing unused module `\intr_ctrl'.
+Removing unused module `\prog_mem'.
+Removing unused module `\soc_top'.
+Removing unused module `\timer'.
+Removing unused module `\uart'.
+Removed 11 unused modules.
+
+5. Executing jny backend.
+
+6. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+End of script. Logfile hash: f0c43bb619, CPU: user 0.11s system 0.02s, MEM: 33.36 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 24% 6x opt_clean (0 sec), 18% 7x opt_expr (0 sec), ...

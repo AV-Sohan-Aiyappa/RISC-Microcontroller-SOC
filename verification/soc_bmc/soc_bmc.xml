@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-05-04T14:34:07" hostname="sohan-Victus-by-HP-Gaming-Laptop-15-fa0xxx" package="soc_bmc" id="0" name="default" tests="0" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<system-out>SBY 14:34:07 [soc_bmc] Removing directory '/home/sohan/SOC/verification/soc_bmc'.
+SBY 14:34:07 [soc_bmc] Copy '/home/sohan/SOC/verification/soc_top_synth.v' to '/home/sohan/SOC/verification/soc_bmc/src/soc_top_synth.v'.
+SBY 14:34:07 [soc_bmc] Copy '/home/sohan/SOC/verification/soc_formal.sv' to '/home/sohan/SOC/verification/soc_bmc/src/soc_formal.sv'.
+SBY 14:34:07 [soc_bmc] Copy '/home/sohan/SOC/verification/program.hex' to '/home/sohan/SOC/verification/soc_bmc/src/program.hex'.
+SBY 14:34:07 [soc_bmc] engine_0: smtbmc z3
+SBY 14:34:07 [soc_bmc] base: starting process &quot;cd soc_bmc/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:34:07 [soc_bmc] base: finished (returncode=0)
+SBY 14:34:07 [soc_bmc] prep: starting process &quot;cd soc_bmc/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:34:07 [soc_bmc] prep: finished (returncode=0)
+SBY 14:34:07 [soc_bmc] smt2: starting process &quot;cd soc_bmc/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:34:07 [soc_bmc] smt2: finished (returncode=0)
+SBY 14:34:07 [soc_bmc] engine_0: starting process &quot;cd soc_bmc; yosys-smtbmc -s z3 --presat --noprogress -t 25  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Solver: z3
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assumptions in step 24..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Checking assertions in step 24..
+SBY 14:34:07 [soc_bmc] engine_0: ##   0:00:00  Status: passed
+SBY 14:34:07 [soc_bmc] engine_0: finished (returncode=0)
+SBY 14:34:07 [soc_bmc] engine_0: Status returned by engine: pass
+SBY 14:34:07 [soc_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 14:34:07 [soc_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 14:34:07 [soc_bmc] summary: engine_0 (smtbmc z3) returned pass
+SBY 14:34:07 [soc_bmc] summary: engine_0 did not produce any traces
+SBY 14:34:07 [soc_bmc] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

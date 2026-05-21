@@ -1,0 +1,21 @@
+# =============================================================================
+# SymbiYosys — Cover: proves all 11 states are reachable
+# Usage: sby -f soc_cover.sby
+# =============================================================================
+
+[options]
+mode cover
+depth 30
+
+[engines]
+smtbmc z3
+
+[script]
+read -sv soc_top_synth.v
+read -sv soc_formal.sv
+prep -top formal_top
+
+[files]
+soc_top_synth.v
+soc_formal.sv
+program.hex
